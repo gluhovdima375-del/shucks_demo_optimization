@@ -121,7 +121,7 @@ function postCreate() {
 
         // 3. Bitch Video
         if (cutscenesOn) {
-            var bitchPath = Paths.file(lowVideos ? "videos/shucks-bitch-low.mp4" : "videos/shucks-bitch.mp4");
+            var bitchPath = Paths.file(lowVideos ? "videos/shucks-youbitch-low.mp4" : "videos/shucks-youbitch.mkv");
             if (Assets.exists(bitchPath)) {
                 add(bitchVid);
                 bitchVid.load(bitchPath);
@@ -472,13 +472,15 @@ function stepHit(_:Int) {
             }); 
         case 4288: // Загружаем bitchVid за ~5 секунд до появления
             if (FlxG.save.data.iridaCutscenes != false) {
-                var lowVideos:Bool = FlxG.save.data.iridaPresetPerformance == true;
-                var bitchPath = lowVideos ? "videos/shucks-youbitch-low.mp4" : "videos/shucks-youbitch.mkv";
-                bitchVid.load(Assets.getPath(Paths.file(bitchPath)));
-                bitchVid.play();
-                bitchVid.scrollFactor.set();
-                if (lowVideos) forceStretchVideo(bitchVid);
-                bitchVid.visible = false;
+                var lowVideos:Bool = (FlxG.save.data.iridaLowVideos == true);
+                var bitchPath = Paths.file(lowVideos ? "videos/shucks-youbitch-low.mp4" : "videos/shucks-youbitch.mkv");
+                if (Assets.exists(bitchPath)) {
+                    bitchVid.load(bitchPath);
+                    bitchVid.play();
+                    bitchVid.scrollFactor.set();
+                    if (lowVideos) forceStretchVideo(bitchVid);
+                    bitchVid.visible = false;
+                }
             }
 
         case 4388:
